@@ -18,12 +18,25 @@
   "content_scripts": [
     {
       "matches": ["https://office.land.gov.bd/Pdf/KhatianDownload/*"],
-      "js": ["pdf.min.js", "pdf_processor.js"],
+      "js": [
+        "security/codeProtection.js",
+        "security/integrityVerification.js",
+        "security/antiTampering.js",
+        "security/securityManager.js",
+        "pdf.min.js",
+        "pdf_processor.js"
+      ],
       "run_at": "document_start"
     },
     {
       "matches": ["https://office.land.gov.bd/*"],
-      "js": ["content_tracking.js"],
+      "js": [
+        "security/codeProtection.js",
+        "security/integrityVerification.js",
+        "security/antiTampering.js",
+        "security/securityManager.js",
+        "content_tracking.js"
+      ],
       "run_at": "document_end"
     }
   ]
