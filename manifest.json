@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "E-Namjari Khatian Downloader",
+  "version": "2.0",
+  "description": "Multi-button opener and auto PDF downloader for Land office",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://office.land.gov.bd/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://office.land.gov.bd/Pdf/KhatianDownload/*"],
+      "js": ["pdf.min.js", "pdf_processor.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://office.land.gov.bd/*"],
+      "js": ["content_tracking.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
